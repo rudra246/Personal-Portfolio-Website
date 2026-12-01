@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ── Creative Universe tokens ───────────────────────────────────────── */
+@theme inline {
+  --color-paper: #f7f3e9;
+  --color-paper-deep: #efe7d4;
+  --color-ink: #202020;
+  --color-ink-soft: #4a4740;
+  --color-adventure: #e85b4a;
+  --color-forest: #789b79;
+  --color-treasure: #f1cc6b;
+  --color-dream: #a99bea;
+
+  --font-display: var(--font-fredoka);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-space-mono);
+
+  --shadow-hard: 4px 4px 0 0 #202020;
+  --shadow-hard-lg: 7px 7px 0 0 #202020;
+}
+
+:root {
+  --nav-offset: 6rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-offset);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Paper grain: one fixed, non-interactive layer for the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-treasure);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-treasure);
+  border-radius: 6px;
+}
+
+/* ── Graphic language utilities ─────────────────────────────────────── */
+@utility halftone {
+  background-image: radial-gradient(circle at center, var(--color-ink) 1.1px, transparent 1.5px);
+  background-size: 7px 7px;
+}
+
+@utility halftone-soft {
+  background-image: radial-gradient(circle at center, rgb(32 32 32 / 0.16) 1.1px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(circle at center, rgb(32 32 32 / 0.18) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+/* Manga title: solid ink letters with a halftone "print" shadow behind them */
+.manga-title {
+  position: relative;
+  isolation: isolate;
+}
+.manga-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translate(0.07em, 0.07em);
+  color: transparent;
+  background-image: radial-gradient(circle at center, var(--color-adventure) 1.4px, transparent 1.8px);
+  background-size: 6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+
+/* Hand-drawn underline under a word */
+.scribble {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 3, 80 12, 120 6 S 180 4, 198 8' fill='none' stroke='%23E85B4A' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.35em;
+  padding-bottom: 0.12em;
+}
+
+/* ── Hero intro (CSS only, so text never waits on JavaScript) ───────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.intro-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-rise {
+    animation: none;
+  }
+}
+
+/* Card flip faces */
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#F7F3E9" stroke="#202020" stroke-width="4"/>
+  <circle cx="32" cy="32" r="19" fill="none" stroke="#E85B4A" stroke-width="3" stroke-dasharray="4 3"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="700" font-size="22" fill="#202020">RR</text>
+</svg>
